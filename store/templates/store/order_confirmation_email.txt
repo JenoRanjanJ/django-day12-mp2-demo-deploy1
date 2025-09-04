@@ -1,0 +1,29 @@
+Order Confirmation - #{{ order.id }}
+
+Dear {{ order.first_name }} {{ order.last_name }},
+
+Thank you for your order! Your order has been received and is now being processed.
+
+Order Details:
+Order ID: #{{ order.id }}
+Order Date: {{ order.created|date:"F j, Y" }}
+Order Status: {{ order.get_status_display }}
+
+Items:
+{% for item in items %}
+- {{ item.product.name }} (x{{ item.quantity }}) - ${{ item.price }} each
+{% endfor %}
+
+Total: ${{ total_cost }}
+
+Shipping Address:
+{{ order.first_name }} {{ order.last_name }}
+{{ order.address }}
+{{ order.city }}, {{ order.postal_code }}
+
+If you have any questions about your order, please contact us at support@ecommercestore.com.
+
+Thank you for shopping with us!
+
+Best regards,
+E-Commerce Store Team
